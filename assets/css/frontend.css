@@ -1,0 +1,248 @@
+/* ================================================================
+   NAS PEEL REVEAL — Frontend Styles  v1.2
+   ================================================================ */
+
+.nas-peel-container {
+    --npr-speed:  0.65s;
+    --npr-ease:   cubic-bezier(0.23, 1, 0.32, 1);
+    --npr-radius: 16px;
+}
+
+/* ================================================================
+   PEEL REVEAL
+   ================================================================ */
+
+.nas-peel-container {
+    position: relative;
+    width: 100%;
+    margin: 2rem auto;
+    overflow: hidden;
+    border-radius: var(--npr-radius);
+    aspect-ratio: 16 / 9;
+    cursor: pointer;
+    user-select: none;
+    touch-action: pan-y;
+    background: #f1f0f5;
+    box-shadow:
+        0 2px 4px rgba(0,0,0,.04),
+        0 8px 24px rgba(0,0,0,.08),
+        0 24px 64px rgba(0,0,0,.08);
+}
+
+/* The keyboard and screen-reader control. A mouse passes through it, so links in the
+   revealed text stay clickable; only the keyboard focus ring shows. */
+.nas-peel-toggle {
+    all: unset;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.nas-peel-toggle:focus-visible {
+    outline: 3px solid #2271b1;
+    outline-offset: -3px;
+}
+
+/* Corner hint — adapts per direction via data-direction */
+.nas-peel-container::before {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    transition: opacity var(--npr-speed) ease;
+}
+
+/* Default / left: hint at right edge */
+.nas-peel-container:not([data-direction])::before,
+.nas-peel-container[data-direction="left"]::before {
+    bottom: 0; right: 0;
+    width: 48px; height: 48px;
+    background: conic-gradient(from 225deg at 100% 100%, rgba(255,255,255,.3) 0deg, transparent 60deg);
+    border-radius: 0 0 var(--npr-radius) 0;
+}
+
+.nas-peel-container[data-direction="right"]::before {
+    bottom: 0; left: 0;
+    width: 48px; height: 48px;
+    background: conic-gradient(from 315deg at 0% 100%, rgba(255,255,255,.3) 0deg, transparent 60deg);
+    border-radius: 0 0 0 var(--npr-radius);
+}
+
+.nas-peel-container[data-direction="top"]::before {
+    bottom: 0; right: 0;
+    width: 48px; height: 48px;
+    background: conic-gradient(from 225deg at 100% 100%, rgba(255,255,255,.3) 0deg, transparent 60deg);
+    border-radius: 0 0 var(--npr-radius) 0;
+}
+
+.nas-peel-container[data-direction="bottom"]::before {
+    top: 0; right: 0;
+    width: 48px; height: 48px;
+    background: conic-gradient(from 135deg at 100% 0%, rgba(255,255,255,.3) 0deg, transparent 60deg);
+    border-radius: 0 var(--npr-radius) 0 0;
+}
+
+.nas-peel-container[data-direction="corner"]::before {
+    top: 0; right: 0;
+    width: 48px; height: 48px;
+    background: conic-gradient(from 135deg at 100% 0%, rgba(255,255,255,.3) 0deg, transparent 60deg);
+    border-radius: 0 var(--npr-radius) 0 0;
+}
+
+.nas-peel-container:hover::before,
+.nas-peel-container.is-active::before { opacity: 0; }
+
+/* Revealed layer */
+.nas-peel-revealed {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem;
+    text-align: center;
+    background: linear-gradient(145deg, #ffffff 0%, #f7f6ff 100%);
+    z-index: 1;
+}
+
+.nas-peel-revealed h2 {
+    margin: 0 0 .6rem;
+    font-size: clamp(1.3rem, 3.5vw, 2.2rem);
+    font-weight: 750;
+    letter-spacing: -.03em;
+    line-height: 1.15;
+    color: #0d0d0d;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .45s ease .18s, transform .45s var(--npr-ease) .18s;
+}
+
+.nas-peel-revealed p {
+    margin: 0;
+    font-size: clamp(.875rem, 2vw, 1.05rem);
+    color: #555;
+    line-height: 1.65;
+    max-width: 56ch;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .45s ease .32s, transform .45s var(--npr-ease) .32s;
+}
+
+.nas-peel-container:not([data-trigger="click"]):hover .nas-peel-revealed h2,
+.nas-peel-container:not([data-trigger="click"]):hover .nas-peel-revealed p,
+.nas-peel-container.is-active .nas-peel-revealed h2,
+.nas-peel-container.is-active .nas-peel-revealed p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── Top peel layer: base state ── */
+.nas-peel-top {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    will-change: clip-path, transform;
+    transition:
+        clip-path var(--npr-speed) var(--npr-ease),
+        transform  var(--npr-speed) var(--npr-ease),
+        opacity    calc(var(--npr-speed) * .8) ease;
+}
+
+.nas-peel-top > .nas-peel-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.nas-peel-top::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg,
+        rgba(255,255,255,.18) 0%,
+        rgba(255,255,255,0)   45%,
+        rgba(0,0,0,.07)       100%);
+    pointer-events: none;
+}
+
+/* ── Peel directions ── */
+
+/* LEFT (default) */
+.nas-peel-container:not([data-direction]):not([data-trigger="click"]):hover .nas-peel-top,
+.nas-peel-container[data-direction="left"]:not([data-trigger="click"]):hover .nas-peel-top,
+.nas-peel-container:not([data-direction]).is-active .nas-peel-top,
+.nas-peel-container[data-direction="left"].is-active .nas-peel-top {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+    transform: translateX(-6%) rotate(-2.5deg) scale(0.97);
+    transform-origin: right center;
+    opacity: 0;
+}
+
+/* RIGHT */
+.nas-peel-container[data-direction="right"]:not([data-trigger="click"]):hover .nas-peel-top,
+.nas-peel-container[data-direction="right"].is-active .nas-peel-top {
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%);
+    transform: translateX(6%) rotate(2.5deg) scale(0.97);
+    transform-origin: left center;
+    opacity: 0;
+}
+
+/* TOP */
+.nas-peel-container[data-direction="top"]:not([data-trigger="click"]):hover .nas-peel-top,
+.nas-peel-container[data-direction="top"].is-active .nas-peel-top {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    transform: translateY(-6%) rotate(2deg) scale(0.97);
+    transform-origin: center bottom;
+    opacity: 0;
+}
+
+/* BOTTOM */
+.nas-peel-container[data-direction="bottom"]:not([data-trigger="click"]):hover .nas-peel-top,
+.nas-peel-container[data-direction="bottom"].is-active .nas-peel-top {
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+    transform: translateY(6%) rotate(-2deg) scale(0.97);
+    transform-origin: center top;
+    opacity: 0;
+}
+
+/* CORNER (diagonal wipe from bottom-right → top-left) */
+.nas-peel-container[data-direction="corner"]:not([data-trigger="click"]):hover .nas-peel-top,
+.nas-peel-container[data-direction="corner"].is-active .nas-peel-top {
+    clip-path: polygon(0 0, 100% 0, 0 100%, 0 100%);
+    transform: translate(6%, 6%) rotate(5deg) scale(0.92);
+    transform-origin: top left;
+    opacity: 0;
+}
+
+
+/* ================================================================
+   ADMIN UTILITIES
+   ================================================================ */
+
+.nas-peel-placeholder {
+    padding: 40px;
+    border: 2px dashed #d0d0d0;
+    border-radius: var(--npr-radius);
+    text-align: center;
+    color: #888;
+    font-family: system-ui, sans-serif;
+}
+
+/* Visitors who ask for reduced motion: reveal without animation. */
+@media (prefers-reduced-motion: reduce) {
+    .nas-peel-container,
+    .nas-peel-container * {
+        transition-duration: 0.01ms !important;
+        animation: none !important;
+    }
+}

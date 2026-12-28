@@ -1,0 +1,80 @@
+/**
+ * ShiftCtrlNas shared admin style (kernel): the Getting Started cards and the
+ * sidebar boxes on screens without the Nas UI (nas-ui.css styles them on Nas
+ * screens). Loaded only on screens that show one of them (Assets::use_admin()).
+ */
+
+/* ── Getting Started cards (OnboardingEngine) ───────── */
+body:not(.nas-ui) .nas-onboarding-cards {
+	position: relative;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 20px 24px;
+	margin: 16px 0;
+	max-width: 1200px;
+}
+body:not(.nas-ui) .nas-onboarding-cards-dismiss {
+	position: absolute;
+	top: 12px;
+	right: 16px;
+	background: none;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	color: #50575e;
+	font-size: 18px;
+	cursor: pointer;
+	width: 28px;
+	height: 28px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	line-height: 1;
+}
+body:not(.nas-ui) .nas-onboarding-cards-dismiss:hover { background: #f0f0f1; color: #1d2327; }
+body:not(.nas-ui) .nas-onboarding-cards-title { font-size: 15px; font-weight: 600; color: #1d2327; margin: 0 0 4px; }
+body:not(.nas-ui) .nas-onboarding-cards-desc { font-size: 13px; color: #50575e; margin: 0 0 16px; }
+body:not(.nas-ui) .nas-onboarding-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+body:not(.nas-ui) .nas-onboarding-cards-step { background: #f6f7f7; border: 1px solid #f0f0f1; border-radius: 6px; padding: 16px; }
+body:not(.nas-ui) .nas-onboarding-cards-num {
+	width: 24px;
+	height: 24px;
+	background: #2271b1;
+	color: #fff;
+	border-radius: 50%;
+	font-size: 12px;
+	font-weight: 700;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 8px;
+}
+body:not(.nas-ui) .nas-onboarding-cards-step h3 { font-size: 13px; font-weight: 600; color: #1d2327; margin: 0 0 4px; }
+body:not(.nas-ui) .nas-onboarding-cards-step p { font-size: 12.5px; color: #50575e; margin: 0; line-height: 1.5; }
+body:not(.nas-ui) .nas-onboarding-cards-step code { background: #e0e0e0; padding: 1px 5px; border-radius: 3px; font-size: 11.5px; }
+
+/* ── Sidebar boxes (NativeUI\SidebarMetaBox) ────────── */
+.nas-sidebar-metabox-desc { font-size: 12.5px; color: #50575e; margin: 0 0 12px; line-height: 1.5; }
+.nas-sidebar-metabox-step { margin-bottom: 10px; }
+.nas-sidebar-metabox-step strong { font-size: 12.5px; display: block; margin-bottom: 2px; }
+.nas-sidebar-metabox-step p { font-size: 12px; color: #50575e; margin: 0; line-height: 1.5; }
+.nas-sidebar-metabox-step code,
+.nas-sidebar-metabox-content code { background: #e0e0e0; padding: 1px 4px; border-radius: 3px; font-size: 11px; }
+.nas-sidebar-step-num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	background: #2271b1;
+	color: #fff;
+	border-radius: 50%;
+	font-size: 11px;
+	font-weight: 700;
+	margin-right: 4px;
+}
+.nas-sidebar-metabox-content { font-size: 12.5px; color: #50575e; line-height: 1.6; }
+.nas-sidebar-metabox-content p { margin: 0 0 8px; }
+.nas-sidebar-metabox-content p:last-child { margin-bottom: 0; }
+.nas-sidebar-metabox-dismiss.button { margin-top: 8px; width: 100%; }

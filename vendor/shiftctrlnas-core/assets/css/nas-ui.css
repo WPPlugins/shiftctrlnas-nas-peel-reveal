@@ -1,0 +1,785 @@
+/**
+ * Nas UI: the look of every Nas admin screen (AdminTheme).
+ *
+ * WordPress's own admin, kept as it is, plus a thin shiftctrlnas.com brand
+ * layer. Everything is scoped under body.nas-ui (only Nas screens) and the
+ * page content (#wpbody-content): WordPress's menu and top bar keep the
+ * user's colour scheme. body.nas-ui--dark is the per-user Dark choice.
+ *
+ * Directions are logical (start/end), so right-to-left languages mirror the layout.
+ * Tokens follow brand-assets/palette.json where they overlap. Every text /
+ * background pair below meets WCAG AA (4.5:1) in both themes.
+ */
+
+/* ── Tokens ────────────────────────────────────────────── */
+
+body.nas-ui {
+	--nas-surface: #ffffff;
+	--nas-surface-alt: #f6f7f7;
+	--nas-border: #dcdcde;
+	--nas-border-soft: #f0f0f1;
+	--nas-text: #1d2327;
+	--nas-muted: #50575e;
+	--nas-link: #2563eb;
+	--nas-accent: #2563eb;          /* accent_strong */
+	--nas-accent-hover: #1d4ed8;    /* accent_strong_hover */
+	--nas-on-accent: #ffffff;       /* text_on_accent, 5.2:1 on the accent */
+	--nas-pro-bg: #eef3fe;
+	--nas-pro-text: #1d4ed8;
+	--nas-ok: #007017;
+	--nas-danger: #b32d2e;
+	--nas-input-bg: #ffffff;
+	--nas-input-border: #8c8f94;
+	--nas-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+	--nas-radius: 8px;
+	--nas-space: 8px;
+	--nas-font-title: "Nas Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body.nas-ui--dark {
+	--nas-surface: #131316;         /* surface_elevated */
+	--nas-surface-alt: #18181c;     /* surface_hover */
+	--nas-border: #2a2a30;
+	--nas-border-soft: #1f1f24;
+	--nas-text: #f4f4f6;            /* text_primary */
+	--nas-muted: #a1a1ab;
+	--nas-link: #7aa2f5;            /* accent_hover */
+	--nas-pro-bg: #1c2740;
+	--nas-pro-text: #9dbcf8;
+	--nas-ok: #3ecf8e;              /* status_success */
+	--nas-danger: #f86368;
+	--nas-input-bg: #0d0d10;        /* surface */
+	--nas-input-border: #3a3a42;
+	--nas-shadow: none;
+	background: #0d0d10;
+	color-scheme: dark;
+}
+
+/* ── Base: links, buttons, focus (brand blue whatever the colour scheme) ── */
+
+body.nas-ui #wpbody-content a { color: var(--nas-link); }
+body.nas-ui #wpbody-content a:hover { color: var(--nas-accent-hover); }
+body.nas-ui--dark #wpbody-content a:hover { color: #9dbcf8; }
+
+body.nas-ui #wpbody-content .button-primary {
+	background: var(--nas-accent);
+	border-color: var(--nas-accent);
+	color: var(--nas-on-accent);
+}
+body.nas-ui #wpbody-content .button-primary:hover,
+body.nas-ui #wpbody-content .button-primary:focus {
+	background: var(--nas-accent-hover);
+	border-color: var(--nas-accent-hover);
+	color: var(--nas-on-accent);
+}
+body.nas-ui #wpbody-content .button:not(.button-primary):not(.button-link):not(.show-settings) {
+	color: var(--nas-accent);
+	border-color: var(--nas-accent);
+}
+body.nas-ui #wpbody-content .button-link { color: var(--nas-link); }
+body.nas-ui #wpbody-content .button:focus,
+body.nas-ui #wpbody-content .button-link:focus,
+body.nas-ui #wpbody-content input:focus,
+body.nas-ui #wpbody-content select:focus,
+body.nas-ui #wpbody-content textarea:focus {
+	border-color: var(--nas-accent);
+	box-shadow: 0 0 0 1px var(--nas-accent);
+	outline: 2px solid transparent;
+}
+body.nas-ui #wpbody-content input[type="checkbox"]:checked::before { content: none; }
+body.nas-ui #wpbody-content input[type="checkbox"]:checked {
+	background: var(--nas-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M8 13.6 4.4 10l-1.1 1.1L8 15.8l9-9-1.1-1.1z' fill='%23fff'/%3E%3C/svg%3E") center / 16px no-repeat;
+	border-color: var(--nas-accent);
+}
+body.nas-ui #wpbody-content input[type="radio"]:checked::before { background-color: var(--nas-accent); }
+body.nas-ui #wpbody-content input[type="radio"]:checked { border-color: var(--nas-accent); }
+
+/* ── Page header ───────────────────────────────────────── */
+
+body.nas-ui .nas-page { margin-top: 0; }
+
+body.nas-ui .nas-page-header {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--nas-space) * 2);
+	padding: calc(var(--nas-space) * 2.5) 0 calc(var(--nas-space) * 2);
+}
+body.nas-ui .nas-page-header__icon,
+body.nas-ui .nas-page-header__icon svg { width: 48px; height: 48px; flex: none; display: block; }
+body.nas-ui .nas-page-header__text { flex: 1; min-width: 0; }
+body.nas-ui .nas-page .nas-page-header h1 {
+	font-family: var(--nas-font-title);
+	font-size: 23px;
+	font-weight: 600;
+	line-height: 1.25;
+	margin: 0;
+	padding: 0;
+	color: var(--nas-text);
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+body.nas-ui .nas-version {
+	font: 500 12px/1 var(--nas-font-title);
+	color: var(--nas-muted);
+	border: 1px solid var(--nas-border);
+	border-radius: 999px;
+	padding: 4px 8px;
+}
+body.nas-ui .nas-page-header p { margin: 6px 0 0; color: var(--nas-muted); font-size: 14px; }
+/* Bottom-aligned, so they stay clear of WordPress's Help / Screen Options tabs above */
+body.nas-ui .nas-page-header__links { display: flex; align-items: center; align-self: flex-end; gap: calc(var(--nas-space) * 2); font-size: 13px; }
+
+/* Light / Dark switch */
+body.nas-ui .nas-theme-switch {
+	display: inline-flex;
+	border: 1px solid var(--nas-border);
+	border-radius: 999px;
+	padding: 2px;
+	background: var(--nas-surface);
+}
+body.nas-ui .nas-theme-switch__btn {
+	font: 500 12px/1 var(--nas-font-title);
+	border: 0;
+	background: transparent;
+	color: var(--nas-muted);
+	padding: 6px 12px;
+	border-radius: 999px;
+	cursor: pointer;
+}
+body.nas-ui .nas-theme-switch__btn[aria-pressed="true"] { background: var(--nas-accent); color: var(--nas-on-accent); }
+body.nas-ui .nas-theme-switch__btn:focus-visible { outline: 2px solid var(--nas-accent); outline-offset: 2px; }
+
+/* Tabs: core nav-tab, branded */
+body.nas-ui .nas-tabs.nav-tab-wrapper { border-bottom: 1px solid var(--nas-border); margin: 0 0 calc(var(--nas-space) * 3); padding-top: 0; }
+body.nas-ui .nas-tabs .nav-tab {
+	font-family: var(--nas-font-title);
+	font-weight: 500;
+	font-size: 14px;
+	background: transparent;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	color: var(--nas-muted);
+	margin: 0 calc(var(--nas-space) * 2) -1px 0;
+	padding: 8px 2px 10px;
+}
+body.nas-ui .nas-tabs .nav-tab:hover { color: var(--nas-text); }
+body.nas-ui #wpbody-content .nas-tabs .nav-tab { color: var(--nas-muted); }
+body.nas-ui #wpbody-content .nas-tabs .nav-tab-active,
+body.nas-ui #wpbody-content .nas-tabs .nav-tab-active:hover {
+	color: var(--nas-text);
+	border-bottom-color: var(--nas-accent);
+	background: transparent;
+}
+body.nas-ui .nas-page > .wp-header-end { visibility: hidden; margin: 0; }
+
+/* ── Settings: cards and rows ──────────────────────────── */
+
+body.nas-ui .nas-settings { display: grid; gap: calc(var(--nas-space) * 3); grid-template-columns: minmax(0, 880px); }
+body.nas-ui .nas-settings--aside { grid-template-columns: minmax(0, 880px) 280px; align-items: start; }
+body.nas-ui .nas-settings__form,
+body.nas-ui .nas-settings__main { display: grid; gap: calc(var(--nas-space) * 2); }
+
+body.nas-ui .nas-card {
+	background: var(--nas-surface);
+	border: 1px solid var(--nas-border);
+	border-radius: var(--nas-radius);
+	box-shadow: var(--nas-shadow);
+	color: var(--nas-text);
+}
+body.nas-ui .nas-card__header {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	padding: calc(var(--nas-space) * 2) calc(var(--nas-space) * 3);
+	border-bottom: 1px solid var(--nas-border);
+}
+body.nas-ui summary.nas-card__header { cursor: pointer; list-style: none; }
+body.nas-ui details.nas-card:not([open]) > .nas-card__header { border-bottom: 0; }
+body.nas-ui .nas-card__header h2 {
+	font-family: var(--nas-font-title);
+	font-size: 15px;
+	font-weight: 600;
+	margin: 0;
+	color: var(--nas-text);
+}
+body.nas-ui .nas-card__header p { margin: 0; color: var(--nas-muted); font-size: 13px; }
+body.nas-ui .nas-card__body > p:first-child { margin-top: 0; }
+
+body.nas-ui .nas-field-row {
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	gap: calc(var(--nas-space) * 3);
+	padding: calc(var(--nas-space) * 2) calc(var(--nas-space) * 3);
+	border-top: 1px solid var(--nas-border-soft);
+	align-items: start;
+}
+body.nas-ui .nas-card__body > .nas-field-row:first-child { border-top: 0; }
+body.nas-ui .nas-field-row__label label {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	font: 500 14px/1.4 var(--nas-font-title);
+	color: var(--nas-text);
+	padding-top: 6px;
+}
+body.nas-ui .nas-field-row .description,
+body.nas-ui .nas-editor-section .description,
+body.nas-ui .nas-editor-field .description { color: var(--nas-muted); margin: 6px 0 0; font-size: 13px; }
+body.nas-ui .nas-field-row__control select { min-width: 200px; }
+body.nas-ui .nas-field-row.is-locked .nas-field-row__control > :not(.description) { opacity: 0.6; }
+
+/* Toggle: a real checkbox (role=switch), drawn as a switch */
+body.nas-ui .nas-toggle { position: relative; display: inline-block; width: 36px; height: 20px; margin-top: 6px; }
+body.nas-ui #wpbody-content .nas-toggle input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+	z-index: 1;
+}
+body.nas-ui .nas-toggle__track {
+	position: absolute;
+	inset: 0;
+	border-radius: 999px;
+	background: #8c8f94;
+	transition: background-color 0.15s ease;
+}
+body.nas-ui .nas-toggle__track::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	inset-inline-start: 3px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #ffffff;
+	transition: transform 0.15s ease;
+}
+body.nas-ui .nas-toggle input:checked + .nas-toggle__track { background: var(--nas-accent); }
+body.nas-ui .nas-toggle input:checked + .nas-toggle__track::after { transform: translateX(16px); }
+body.nas-ui.rtl .nas-toggle input:checked + .nas-toggle__track::after { transform: translateX(-16px); }
+body.nas-ui .nas-toggle input:focus-visible + .nas-toggle__track { box-shadow: 0 0 0 2px var(--nas-surface), 0 0 0 4px var(--nas-accent); }
+body.nas-ui .nas-toggle input:disabled { cursor: not-allowed; }
+
+/* Pro label and the page's one Pro note */
+body.nas-ui .nas-pro {
+	display: inline-block;
+	font: 600 11px/1 var(--nas-font-title);
+	letter-spacing: 0.02em;
+	color: var(--nas-pro-text);
+	background: var(--nas-pro-bg);
+	border-radius: 4px;
+	padding: 3px 6px;
+	vertical-align: middle;
+}
+body.nas-ui .nas-pro-note { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--nas-muted); font-size: 13px; margin: 0; }
+
+/* The Pro panel of a plugin screen without its add-on (ProPanel) */
+body.nas-ui .nas-pro-panel { max-width: 720px; margin-top: calc(var(--nas-space) * 2); }
+body.nas-ui .nas-pro-panel .nas-card__header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+body.nas-ui .nas-pro-panel__dismiss {
+	background: none;
+	border: 0;
+	color: var(--nas-muted);
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+	padding: 4px 8px;
+}
+body.nas-ui .nas-pro-panel__dismiss:hover,
+body.nas-ui .nas-pro-panel__dismiss:focus-visible { color: var(--nas-text); outline: 2px solid var(--nas-accent); border-radius: 4px; }
+body.nas-ui .nas-pro-panel .nas-card__body { padding: calc(var(--nas-space) * 1.5) calc(var(--nas-space) * 3) calc(var(--nas-space) * 2); }
+body.nas-ui .nas-pro-panel__list { margin: 0 0 12px 1.2em; list-style: disc; color: var(--nas-text); }
+body.nas-ui .nas-pro-panel__list li { margin: 0 0 4px; }
+body.nas-ui .nas-editor-box .nas-pro-panel { margin: 0; max-width: none; border: 0; border-top: 1px solid var(--nas-border-soft); border-radius: 0; box-shadow: none; }
+
+/* Save bar: at the end of the settings, in the page flow */
+body.nas-ui .nas-savebar {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--nas-space) * 2);
+	padding: calc(var(--nas-space) * 2) calc(var(--nas-space) * 3);
+	background: var(--nas-surface);
+	border: 1px solid var(--nas-border);
+	border-radius: var(--nas-radius);
+}
+body.nas-ui .nas-savebar__msg { color: var(--nas-ok); font-size: 13px; display: inline-flex; align-items: center; gap: 2px; }
+
+body.nas-ui .nas-settings__aside { display: grid; gap: calc(var(--nas-space) * 2); }
+body.nas-ui .nas-page-footer { color: var(--nas-muted); margin-top: calc(var(--nas-space) * 3); }
+
+/* License panel (.nas-license-* are the license script's hooks) */
+body.nas-ui .nas-license { max-width: 720px; }
+body.nas-ui .nas-license .nas-card__body { padding: calc(var(--nas-space) * 2) calc(var(--nas-space) * 3) calc(var(--nas-space) * 3); }
+body.nas-ui .nas-license__status { display: flex; align-items: center; gap: 8px; margin: 0 0 0 auto; }
+body.nas-ui .nas-status {
+	font: 600 12px/1 var(--nas-font-title);
+	color: var(--nas-muted);
+	border: 1px solid var(--nas-border);
+	border-radius: 999px;
+	padding: 4px 10px;
+}
+body.nas-ui .nas-status--ok { color: var(--nas-ok); border-color: currentColor; }
+body.nas-ui .nas-license__meta { color: var(--nas-muted); font-size: 13px; }
+body.nas-ui .nas-license__info { display: grid; grid-template-columns: 140px 1fr; gap: 8px 16px; margin: 0 0 16px; }
+body.nas-ui .nas-license__info dt { font: 500 13px/1.6 var(--nas-font-title); color: var(--nas-muted); }
+body.nas-ui .nas-license__info dd { margin: 0; color: var(--nas-text); }
+body.nas-ui .nas-license__label { display: block; font: 500 14px/1.4 var(--nas-font-title); margin-bottom: 6px; color: var(--nas-text); }
+body.nas-ui .nas-license__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+body.nas-ui .nas-license__addon { color: var(--nas-muted); }
+body.nas-ui .nas-license__notice { margin: 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--nas-danger); }
+body.nas-ui .nas-license-msg { display: none; font-size: 13px; margin-top: 8px; }
+body.nas-ui .nas-license-msg.is-visible { display: block; }
+body.nas-ui .nas-license-msg.is-error { color: var(--nas-danger); }
+body.nas-ui .nas-license-msg.is-success { color: var(--nas-ok); }
+
+/* Getting Started: a dismissible card under the page title until dismissed */
+body.nas-ui #wpbody-content .nas-getting-started {
+	position: relative;
+	margin: 0 0 calc(var(--nas-space) * 3);
+	padding: calc(var(--nas-space) * 2) calc(var(--nas-space) * 3) calc(var(--nas-space) * 3);
+	background: var(--nas-surface);
+	border: 1px solid var(--nas-border);
+	border-inline-start: 4px solid var(--nas-accent);
+	border-radius: var(--nas-radius);
+	box-shadow: var(--nas-shadow);
+	color: var(--nas-text);
+}
+body.nas-ui .nas-getting-started .nas-onboarding-cards-title { font: 600 15px/1.4 var(--nas-font-title); margin: 0; color: var(--nas-text); }
+body.nas-ui .nas-getting-started .nas-onboarding-cards-desc { margin: 4px 0 16px; color: var(--nas-muted); }
+body.nas-ui .nas-getting-started .nas-onboarding-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+body.nas-ui .nas-getting-started .nas-onboarding-cards-step h3 { display: flex; align-items: center; gap: 8px; font: 600 14px/1.4 var(--nas-font-title); margin: 0 0 4px; color: var(--nas-text); }
+body.nas-ui .nas-getting-started .nas-onboarding-cards-step p { margin: 0; color: var(--nas-muted); font-size: 13px; }
+body.nas-ui .nas-getting-started .nas-onboarding-cards-num {
+	display: inline-grid;
+	place-items: center;
+	width: 22px;
+	height: 22px;
+	margin-bottom: 8px;
+	border-radius: 50%;
+	background: var(--nas-accent);
+	color: var(--nas-on-accent);
+	font: 600 12px/1 var(--nas-font-title);
+}
+body.nas-ui .nas-getting-started .nas-onboarding-cards-dismiss {
+	position: absolute;
+	top: 8px;
+	inset-inline-end: 8px;
+	width: 32px;
+	height: 32px;
+	border: 0;
+	background: transparent;
+	color: var(--nas-muted);
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+}
+body.nas-ui .nas-getting-started .nas-onboarding-cards-dismiss:hover,
+body.nas-ui .nas-getting-started .nas-onboarding-cards-dismiss:focus-visible { color: var(--nas-text); outline: 2px solid var(--nas-accent); border-radius: 4px; }
+
+/* ── Edit screens (EditScreen + EditorFields) ─────────── */
+
+/* Plugin key icon beside the title, drawn in CSS (no layout shift) */
+body.nas-ui .wrap > h1.wp-heading-inline { font-family: var(--nas-font-title); font-weight: 600; display: inline-flex; align-items: center; gap: 12px; }
+body.nas-ui .wrap > h1.wp-heading-inline::before {
+	content: "";
+	width: 40px;
+	height: 40px;
+	flex: none;
+	background: var(--nas-plugin-icon, none) center / contain no-repeat;
+}
+
+/* Bar above the title: embed shortcode + the Light/Dark switch */
+body.nas-ui .nas-editbar { display: flex; align-items: center; gap: 12px; margin: 8px 0 16px; }
+body.nas-ui .nas-embed {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	min-width: 0;
+	background: var(--nas-surface);
+	border: 1px solid var(--nas-border);
+	border-radius: var(--nas-radius);
+	padding: 8px 14px;
+	color: var(--nas-muted);
+	font-size: 13px;
+}
+body.nas-ui .nas-editbar > .nas-theme-switch { margin-inline-start: auto; }
+body.nas-ui .nas-embed code { background: var(--nas-surface-alt); color: var(--nas-text); }
+body.nas-ui .nas-embed .nas-embed__copy { margin-inline-start: auto; }
+
+/* Two columns with a full-height side column, so the preview can stay in view */
+@media screen and (min-width: 851px) {
+	body.nas-ui #poststuff #post-body.columns-2 {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 300px;
+		column-gap: 20px;
+		margin-inline-end: 0;
+	}
+	body.nas-ui #poststuff #post-body.columns-2 > #post-body-content { grid-column: 1; grid-row: 1; float: none; width: auto; margin: 0; }
+	body.nas-ui #poststuff #post-body.columns-2 > #postbox-container-1 {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		float: none;
+		width: auto;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+	}
+	body.nas-ui #poststuff #post-body.columns-2 > #postbox-container-2 { grid-column: 1; grid-row: 2; float: none; width: auto; }
+	body.nas-ui #post-body.columns-2 #side-sortables { flex: 1; width: auto; }
+	body.nas-ui #side-sortables .nas-preview-box { position: sticky; top: 46px; z-index: 2; }
+}
+
+body.nas-ui #poststuff #titlediv { margin-bottom: 16px; }
+body.nas-ui #poststuff .postbox { border-color: var(--nas-border); border-radius: var(--nas-radius); background: var(--nas-surface); }
+body.nas-ui #poststuff .postbox-header { border-bottom-color: var(--nas-border); }
+body.nas-ui #poststuff .postbox .postbox-header h2 { font-family: var(--nas-font-title); font-size: 14px; font-weight: 600; color: var(--nas-text); }
+body.nas-ui #poststuff .nas-editor-box .inside { margin: 0; padding: 0; }
+
+body.nas-ui .nas-editor-section { padding: 16px 20px; border-top: 1px solid var(--nas-border-soft); }
+body.nas-ui .nas-editor-section:first-child { border-top: 0; }
+body.nas-ui .nas-editor-section[hidden],
+body.nas-ui .nas-editor-field[hidden] { display: none; }
+body.nas-ui #poststuff .nas-editor-section__title {
+	font: 600 12px/1 var(--nas-font-title);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--nas-muted);
+	margin: 0 0 12px;
+	padding: 0;
+}
+body.nas-ui .nas-editor-section > .description { margin: -4px 0 12px; }
+body.nas-ui .nas-editor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+body.nas-ui .nas-editor-field label { display: flex; align-items: center; gap: 8px; font: 500 13px/1.4 var(--nas-font-title); margin-bottom: 4px; color: var(--nas-text); }
+body.nas-ui .nas-editor-field :is(input[type="text"], input[type="url"], input[type="email"], select, textarea) { width: 100%; max-width: none; }
+body.nas-ui .nas-editor-field input[type="number"] { width: 120px; }
+body.nas-ui .nas-editor-field--wide,
+body.nas-ui .nas-editor-section > .nas-editor-field + .nas-editor-field { grid-column: 1 / -1; }
+body.nas-ui .nas-editor-section > .nas-editor-field + .nas-editor-field { margin-top: 12px; }
+body.nas-ui .nas-editor-field--check { display: flex; align-items: center; gap: 8px; align-self: end; padding-bottom: 6px; }
+body.nas-ui .nas-editor-field--check label { margin: 0; }
+body.nas-ui .nas-editor-field.is-locked :is(input, select, textarea, .wp-picker-container) { opacity: 0.6; }
+body.nas-ui .nas-editor-section > .nas-pro-note,
+body.nas-ui .nas-editor-box .nas-pro-note { padding: 12px 20px 16px; border-top: 1px solid var(--nas-border-soft); }
+body.nas-ui textarea.code { font-family: Consolas, Monaco, monospace; font-size: 13px; }
+
+/* Tile choice (templates) */
+body.nas-ui .nas-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin: 0; padding: 0; border: 0; }
+body.nas-ui #wpbody-content .nas-choices__input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+body.nas-ui .nas-choices__tile {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	padding: 14px 6px 10px;
+	border: 1px solid var(--nas-border);
+	border-radius: 6px;
+	background: var(--nas-surface);
+	color: var(--nas-text);
+	font-size: 12px;
+	text-align: center;
+	cursor: pointer;
+}
+body.nas-ui .nas-choices__icon,
+body.nas-ui .nas-choices__icon svg { width: 22px; height: 22px; display: block; color: var(--nas-muted); }
+body.nas-ui .nas-choices__tile:hover { border-color: var(--nas-accent); }
+body.nas-ui .nas-choices__input:checked + .nas-choices__tile {
+	border: 2px solid var(--nas-accent);
+	padding: 13px 5px 9px;
+	background: var(--nas-pro-bg);
+	color: var(--nas-pro-text);
+	font-weight: 600;
+}
+body.nas-ui .nas-choices__input:checked + .nas-choices__tile .nas-choices__icon { color: var(--nas-accent); }
+body.nas-ui--dark .nas-choices__input:checked + .nas-choices__tile .nas-choices__icon { color: var(--nas-pro-text); }
+body.nas-ui .nas-choices__input:focus-visible + .nas-choices__tile { box-shadow: 0 0 0 2px var(--nas-surface), 0 0 0 4px var(--nas-accent); }
+body.nas-ui .nas-choices__tile.is-locked { cursor: not-allowed; color: var(--nas-muted); }
+body.nas-ui .nas-choices__hint { display: block; font-size: 11px; font-weight: 400; color: var(--nas-muted); }
+body.nas-ui .nas-field-row__legend { display: inline-flex; align-items: center; gap: 8px; font: 500 14px/1.4 var(--nas-font-title); color: var(--nas-text); padding-top: 6px; }
+body.nas-ui .nas-field-row .nas-choices { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); max-width: 560px; }
+body.nas-ui .nas-choices__tile.is-locked .nas-pro { position: absolute; top: 4px; inset-inline-end: 4px; font-size: 9px; padding: 2px 4px; }
+
+/* Image picker */
+body.nas-ui .nas-media { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+body.nas-ui .nas-media__thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid var(--nas-border); }
+body.nas-ui #wpbody-content .nas-media__remove { color: var(--nas-danger); }
+
+/* Image address + media library button */
+body.nas-ui .nas-image-url { display: flex; gap: 8px; }
+body.nas-ui .nas-editor-field .nas-image-url input { flex: 1; min-width: 0; }
+
+/* Slider with its value */
+body.nas-ui .nas-range { display: flex; align-items: center; gap: 12px; }
+body.nas-ui .nas-editor-field .nas-range input[type="range"] { flex: 1; width: auto; accent-color: var(--nas-accent); }
+body.nas-ui .nas-range output { min-width: 48px; text-align: end; font-variant-numeric: tabular-nums; color: var(--nas-muted); font-size: 13px; }
+
+/* Sortable thumbnail grid (slides) */
+body.nas-ui .nas-thumbs__bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+body.nas-ui .nas-thumbs__count { color: var(--nas-muted); font-size: 13px; }
+body.nas-ui .nas-thumbs__status { color: var(--nas-ok); font-size: 13px; margin-inline-start: auto; }
+body.nas-ui .nas-thumbs__empty {
+	margin: 0;
+	padding: 24px;
+	text-align: center;
+	color: var(--nas-muted);
+	border: 1px dashed var(--nas-border);
+	border-radius: var(--nas-radius);
+}
+body.nas-ui .nas-thumbs__empty[hidden] { display: none; }
+body.nas-ui .nas-thumbs__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+body.nas-ui .nas-thumbs__item {
+	position: relative;
+	margin: 0;
+	border: 1px solid var(--nas-border);
+	border-radius: 6px;
+	background: var(--nas-surface);
+	overflow: hidden;
+	cursor: grab;
+}
+body.nas-ui .nas-thumbs__item.is-dragging { opacity: 0.4; }
+body.nas-ui .nas-thumbs__img { position: relative; display: block; aspect-ratio: 1; background: var(--nas-surface-alt); }
+body.nas-ui .nas-thumbs__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+body.nas-ui .nas-thumbs__badge {
+	position: absolute;
+	inset-inline-start: 6px;
+	bottom: 6px;
+	font: 600 11px/1 var(--nas-font-title);
+	color: #ffffff;
+	background: rgba(0, 0, 0, 0.7);
+	border-radius: 4px;
+	padding: 3px 6px;
+}
+body.nas-ui .nas-thumbs__label { display: block; padding: 6px 8px; font-size: 12px; color: var(--nas-muted); }
+body.nas-ui .nas-thumbs__remove {
+	position: absolute;
+	top: 6px;
+	inset-inline-end: 6px;
+	width: 26px;
+	height: 26px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.65);
+	color: #ffffff;
+	cursor: pointer;
+	line-height: 1;
+}
+body.nas-ui .nas-thumbs__remove:hover,
+body.nas-ui .nas-thumbs__remove:focus-visible { background: var(--nas-danger); outline: 2px solid #ffffff; }
+body.nas-ui .nas-thumbs__remove .dashicons { font-size: 18px; width: 18px; height: 18px; }
+
+/* Live preview */
+body.nas-ui .nas-preview-box .inside { margin: 0; padding: 0; }
+body.nas-ui .nas-preview__stage {
+	padding: 12px;
+	background: repeating-conic-gradient(var(--nas-surface-alt) 0 25%, var(--nas-surface) 0 50%) 0 0 / 16px 16px;
+}
+/* A preview drawn in the page: centred, clipped to the box */
+body.nas-ui .nas-preview__stage--centered { display: grid; place-items: center; min-height: 240px; overflow: hidden; }
+body.nas-ui .nas-preview__stage--centered img { max-width: 100%; }
+/* Same colour scheme as the framed page, so the frame stays transparent in Dark. */
+body.nas-ui .nas-preview__frame { display: block; width: 100%; height: 320px; border: 0; background: transparent; color-scheme: light; }
+body.nas-ui .nas-preview__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 8px 12px;
+	border-top: 1px solid var(--nas-border);
+	font-size: 12px;
+	color: var(--nas-muted);
+}
+body.nas-ui .nas-preview__controls { display: inline-flex; gap: 4px; flex: none; }
+body.nas-ui .nas-preview__bar .nas-range { flex: 1; min-width: 0; }
+body.nas-ui .nas-preview__bar .nas-range input[type="range"] { flex: 1; min-width: 0; accent-color: var(--nas-accent); }
+body.nas-ui .nas-preview__bar .button .dashicons { font-size: 16px; width: 16px; height: 16px; vertical-align: text-bottom; }
+
+/* ── Nas dashboard ─────────────────────────────────────── */
+
+body.nas-ui .nas-plugin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; max-width: 1200px; }
+body.nas-ui .nas-plugin-card { display: flex; flex-direction: column; padding: 20px 24px; }
+body.nas-ui .nas-plugin-card.is-missing { border-style: dashed; }
+body.nas-ui .nas-plugin-card__head { display: flex; gap: 14px; align-items: center; }
+body.nas-ui .nas-plugin-card__icon,
+body.nas-ui .nas-plugin-card__icon svg { width: 44px; height: 44px; flex: none; display: block; }
+body.nas-ui .nas-plugin-card h2 { font: 600 16px/1.3 var(--nas-font-title); margin: 0 0 6px; color: var(--nas-text); }
+body.nas-ui .nas-plugin-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
+body.nas-ui .nas-plugin-card__desc { flex: 1; margin: 14px 0 16px; color: var(--nas-muted); }
+body.nas-ui .nas-plugin-card__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 14px; border-top: 1px solid var(--nas-border-soft); }
+body.nas-ui .nas-plugin-card__more { margin-inline-start: auto; font-size: 13px; }
+
+body.nas-ui .nas-license-list { max-width: 880px; }
+body.nas-ui .nas-license-list table { border: 0; box-shadow: none; }
+body.nas-ui .nas-license-list td { vertical-align: middle; }
+body.nas-ui .nas-license-list__icon,
+body.nas-ui .nas-license-list__icon svg { display: inline-block; width: 28px; height: 28px; vertical-align: middle; margin-inline-end: 10px; }
+body.nas-ui .nas-license-list__action { text-align: end; }
+
+/* Developer pages: plain cards around WordPress tables and forms */
+body.nas-ui .nas-card--padded { padding: 16px 24px; margin-bottom: 20px; max-width: 1100px; }
+body.nas-ui .nas-card--padded > h2:first-child { margin-top: 0; }
+
+/* ── Working pages (NativeUI: lists, builders, detail views) ── */
+
+body.nas-ui .nas-native-wrap { max-width: 1400px; }
+body.nas-ui .nas-native-wrap > .nas-theme-switch { float: right; margin-top: 12px; }
+body.nas-ui .nas-native-back { display: flex; width: fit-content; align-items: center; gap: 4px; font-size: 13px; text-decoration: none; margin-bottom: 8px; }
+body.nas-ui .nas-native-wrap > h1.wp-heading-inline .dashicons { display: none; } /* the brand icon replaces it */
+
+body.nas-ui .nas-panel-title {
+	font: 600 12px/1.4 var(--nas-font-title);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--nas-muted);
+	margin: 0 0 12px;
+	padding: 0 0 8px;
+	border-bottom: 1px solid var(--nas-border-soft);
+}
+
+body.nas-ui .nas-detail-badge {
+	display: inline-block;
+	margin-inline-start: 8px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--nas-surface-alt);
+	color: var(--nas-muted);
+	font: 600 12px/1.4 var(--nas-font-title);
+	vertical-align: middle;
+}
+body.nas-ui .nas-detail-actions { display: flex; gap: 8px; margin: 12px 0; }
+
+/* Empty state: one sentence and one button */
+body.nas-ui .nas-native-empty {
+	text-align: center;
+	padding: 56px 24px;
+	margin-top: 20px;
+	background: var(--nas-surface);
+	border: 1px solid var(--nas-border);
+	border-radius: var(--nas-radius);
+}
+body.nas-ui .nas-native-empty .dashicons { font-size: 48px; width: 48px; height: 48px; color: var(--nas-border); margin-bottom: 16px; }
+body.nas-ui .nas-native-empty h2 { font: 600 18px/1.4 var(--nas-font-title); color: var(--nas-text); margin: 0 0 8px; }
+body.nas-ui .nas-native-empty p { color: var(--nas-muted); font-size: 14px; margin: 0 0 20px; }
+
+/* Builder: edge to edge, palette | canvas | settings */
+body.nas-ui:has(.nas-builder-wrap) #wpcontent { padding-inline-start: 0; }
+body.nas-ui:has(.nas-builder-wrap) #wpbody-content { padding-top: 0; float: none; }
+body.nas-ui #wpbody-content > .nas-builder-wrap { margin: 0; padding: 0; max-width: none; }
+body.nas-ui .nas-builder-header {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+	min-height: 56px;
+	padding: 12px 20px;
+	background: var(--nas-surface);
+	border-bottom: 1px solid var(--nas-border);
+}
+body.nas-ui .nas-builder-header .wp-heading-inline { margin: 0; font-size: 16px; flex-shrink: 0; }
+body.nas-ui .nas-builder-header .wp-heading-inline::before { width: 28px; height: 28px; }
+body.nas-ui .nas-builder-header-actions { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+body.nas-ui .nas-builder-header-actions .dashicons { font-size: 16px; width: 16px; height: 16px; vertical-align: middle; margin-inline-end: 2px; position: relative; top: -1px; }
+body.nas-ui .nas-builder-status { font-size: 12px; color: var(--nas-muted); margin-inline-start: 4px; }
+body.nas-ui .nas-builder-layout {
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr) 300px;
+	min-height: calc(100vh - 88px);
+	background: var(--nas-surface-alt);
+}
+body.nas-ui .nas-builder-palette,
+body.nas-ui .nas-builder-sidebar { background: var(--nas-surface); padding: 16px; overflow-y: auto; }
+body.nas-ui .nas-builder-palette { border-inline-end: 1px solid var(--nas-border); }
+body.nas-ui .nas-builder-sidebar { border-inline-start: 1px solid var(--nas-border); }
+body.nas-ui .nas-builder-canvas { padding: 20px; overflow-y: auto; }
+
+@media screen and (max-width: 1200px) {
+	body.nas-ui .nas-builder-layout { grid-template-columns: 180px minmax(0, 1fr) 260px; }
+}
+@media screen and (max-width: 960px) {
+	body.nas-ui .nas-builder-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
+	body.nas-ui .nas-builder-palette,
+	body.nas-ui .nas-builder-sidebar { border-inline-start: 0; border-inline-end: 0; border-bottom: 1px solid var(--nas-border); }
+}
+
+/* ── Dark: the Nas content area only ───────────────────── */
+
+body.nas-ui--dark #wpbody-content,
+body.nas-ui--dark #wpfooter { color: var(--nas-text); }
+body.nas-ui--dark #wpbody-content :is(h1, h2, h3, h4, label, legend, th) { color: var(--nas-text); }
+body.nas-ui--dark #wpbody-content .description,
+body.nas-ui--dark #wpfooter { color: var(--nas-muted); }
+
+body.nas-ui--dark #wpbody-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]), select, textarea),
+body.nas-ui--dark #wpbody-content #titlediv #title {
+	background-color: var(--nas-input-bg);
+	border-color: var(--nas-input-border);
+	color: var(--nas-text);
+}
+body.nas-ui--dark #wpbody-content select {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M5 6l5 5 5-5 2 1-7 7-7-7 2-1z' fill='%23a1a1ab'/%3E%3C/svg%3E");
+}
+body.nas-ui--dark #wpbody-content :is(input, textarea)::placeholder { color: #7c7c86; }
+body.nas-ui--dark #wpbody-content :is(input[type="checkbox"], input[type="radio"]) { background-color: var(--nas-input-bg); border-color: var(--nas-input-border); }
+body.nas-ui--dark #wpbody-content :is(input, select, textarea):disabled { background-color: var(--nas-surface-alt); color: var(--nas-muted); }
+
+body.nas-ui--dark #wpbody-content .button:not(.button-primary):not(.button-link):not(.show-settings) {
+	background: transparent;
+	color: #9dbcf8;
+	border-color: var(--nas-link);
+}
+body.nas-ui--dark #wpbody-content .button:not(.button-primary):not(.button-link):not(.show-settings):hover { background: var(--nas-surface-alt); color: #c3d5fb; }
+body.nas-ui--dark #wpbody-content .page-title-action { background: transparent; color: #9dbcf8; border-color: var(--nas-link); }
+
+body.nas-ui--dark #wpbody-content .postbox,
+body.nas-ui--dark #wpbody-content .postbox-header,
+body.nas-ui--dark #wpbody-content #submitdiv #major-publishing-actions,
+body.nas-ui--dark #wpbody-content .categorydiv div.tabs-panel,
+body.nas-ui--dark #wpbody-content .category-tabs .tabs { background: var(--nas-surface); border-color: var(--nas-border); color: var(--nas-text); }
+body.nas-ui--dark #wpbody-content .postbox .handle-order-higher,
+body.nas-ui--dark #wpbody-content .postbox .handle-order-lower,
+body.nas-ui--dark #wpbody-content .postbox .handlediv { color: var(--nas-muted); }
+body.nas-ui--dark #wpbody-content #misc-publishing-actions,
+body.nas-ui--dark #wpbody-content #minor-publishing { color: var(--nas-text); border-color: var(--nas-border); }
+body.nas-ui--dark #wpbody-content #post-status-info { background: var(--nas-surface); border-color: var(--nas-border); }
+body.nas-ui--dark #wpbody-content :is(.submitdelete, .row-actions .delete a, .row-actions .trash a) { color: var(--nas-danger); }
+body.nas-ui--dark #wpbody-content :is(.category-tabs a, .category-tabs .tabs a) { color: var(--nas-text); }
+
+body.nas-ui--dark #wpbody-content .notice { background: var(--nas-surface); color: var(--nas-text); box-shadow: none; border-top-color: var(--nas-border); border-inline-end-color: var(--nas-border); border-bottom-color: var(--nas-border); }
+body.nas-ui--dark #wpbody-content code { background: var(--nas-surface-alt); color: var(--nas-text); }
+body.nas-ui--dark #screen-meta,
+body.nas-ui--dark #screen-meta-links .show-settings { background: var(--nas-surface); border-color: var(--nas-border); color: var(--nas-text); }
+
+/* List tables (Nas post type lists) */
+body.nas-ui--dark #wpbody-content .wp-list-table,
+body.nas-ui--dark #wpbody-content .wp-list-table :is(thead, tfoot) :is(th, td) { background: var(--nas-surface); border-color: var(--nas-border); color: var(--nas-text); }
+body.nas-ui--dark #wpbody-content .wp-list-table tbody tr { background: var(--nas-surface); }
+body.nas-ui--dark #wpbody-content .wp-list-table tbody tr:nth-child(odd) { background: var(--nas-surface-alt); }
+body.nas-ui--dark #wpbody-content .wp-list-table :is(td, th) { color: var(--nas-text); }
+body.nas-ui--dark #wpbody-content :is(.subsubsub, .subsubsub .count, .displaying-num, .row-actions span) { color: var(--nas-muted); }
+
+/* ── Narrow screens ────────────────────────────────────── */
+
+@media screen and (max-width: 782px) {
+	body.nas-ui .nas-page-header { flex-wrap: wrap; }
+	body.nas-ui .nas-page-header__links { width: 100%; }
+	body.nas-ui .nas-settings--aside { grid-template-columns: minmax(0, 1fr); }
+	body.nas-ui .nas-field-row { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px; }
+	body.nas-ui .nas-editor-grid { grid-template-columns: minmax(0, 1fr); }
+	body.nas-ui .nas-license__info { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,87 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "shiftctrlnas/peel",
+    "title": "Nas Reveal & Compare",
+    "icon": "art",
+    "category": "design",
+    "description": "An image that peels away on hover to show a title and text.",
+    "keywords": [
+        "reveal",
+        "peel",
+        "hover",
+        "image",
+        "before after"
+    ],
+    "textdomain": "shiftctrlnas-nas-peel-reveal",
+    "version": "1.0.0",
+    "supports": {
+        "html": false
+    },
+    "attributes": {
+        "peelId": {
+            "type": "number",
+            "default": 0
+        },
+        "layout": {
+            "type": "string",
+            "default": ""
+        },
+        "customImage": {
+            "type": "string",
+            "default": ""
+        },
+        "customImageAfter": {
+            "type": "string",
+            "default": ""
+        },
+        "customTitle": {
+            "type": "string",
+            "default": ""
+        },
+        "customBody": {
+            "type": "string",
+            "default": ""
+        },
+        "width": {
+            "type": "string",
+            "default": ""
+        },
+        "customW": {
+            "type": "string",
+            "default": ""
+        },
+        "customH": {
+            "type": "string",
+            "default": ""
+        },
+        "ratio": {
+            "type": "string",
+            "default": ""
+        },
+        "direction": {
+            "type": "string",
+            "default": ""
+        },
+        "trigger": {
+            "type": "string",
+            "default": ""
+        },
+        "speed": {
+            "type": "string",
+            "default": ""
+        },
+        "handleColor": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "example": {
+        "attributes": {
+            "customTitle": "Peel Reveal",
+            "customBody": "The image peels away to show this text."
+        }
+    },
+    "editorScript": "shiftctrlnas-peel-block",
+    "style": "shiftctrlnas-peel-style"
+}

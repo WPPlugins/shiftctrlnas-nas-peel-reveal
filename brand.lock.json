@@ -1,0 +1,35 @@
+{
+    "schema_version": 1,
+    "plugin_slug": "shiftctrlnas-nas-peel-reveal",
+    "tokens": {
+        "colors": {
+            "background": "#08080a",
+            "surface": "#0d0d10",
+            "surface_elevated": "#131316",
+            "text_primary": "#f4f4f6",
+            "text_secondary": "#9b9ba6",
+            "accent_primary": "#5b8def",
+            "accent_glow": "rgba(91,141,239,0.18)",
+            "status_success": "#3ecf8e",
+            "status_warning": "#f59e0b",
+            "status_error": "#ef4444",
+            "surface_hover": "#18181c",
+            "border": "rgba(255,255,255,0.07)",
+            "border_hover": "rgba(255,255,255,0.13)",
+            "text_muted": "#84848f",
+            "accent_hover": "#7aa2f5",
+            "accent_strong": "#2563eb",
+            "accent_strong_hover": "#1d4ed8",
+            "text_on_accent": "#ffffff",
+            "ink": "#18181b",
+            "ink_secondary": "#52525b",
+            "paper": "#ffffff"
+        },
+        "typography": {
+            "sans": "Inter, -apple-system, 'Segoe UI', sans-serif",
+            "mono": "'JetBrains Mono', monospace"
+        }
+    },
+    "version": "0.2.1",
+    "built_at": "2026-10-26T23:37:34Z"
+}
